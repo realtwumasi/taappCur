@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tap & Pay - Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css"><link rel="stylesheet" href="assets/css/components.css"><link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body>
+  <main class="app page-enter stack-6 auth-shell">
+    <div class="logo"><span class="logo-mark">T&amp;P</span><span>Tap &amp; Pay</span></div>
+    <section class="stack-1">
+      <h1 class="display">Welcome back</h1><p class="body" style="color:var(--color-text-secondary);">Sign in to continue</p>
+    </section>
+    <section class="stagger stack-4">
+      <label class="field"><span>🇿🇼 +263</span><input value="+263 77 234 5678"></label>
+      <label class="field"><input data-pin-input type="password" value="12345"><button type="button" data-pin-toggle style="border:0;background:none;color:var(--color-primary);">Show</button></label>
+      <a href="#" class="inline-link" style="text-align:right;">Forgot PIN?</a>
+      <button class="btn btn-primary" data-signin>Sign in</button>
+      <div style="display:flex;align-items:center;gap:12px;color:var(--color-text-muted);"><div style="height:1px;background:var(--color-border);flex:1;"></div><span>or</span><div style="height:1px;background:var(--color-border);flex:1;"></div></div>
+      <button class="btn btn-outline" style="height:52px;"><i data-lucide="fingerprint"></i>Use Face ID / Fingerprint</button>
+      <p class="body" style="text-align:center;">Don't have an account? <a href="signup-step1.html" style="color:var(--color-primary);text-decoration:none;">Sign up</a></p>
+    </section>
+  </main>
+  <script src="assets/js/data.js"></script><script src="assets/js/shared.js"></script><script src="assets/js/flow.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>

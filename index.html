@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tap & Pay - Splash</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/design-system.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body style="background:#1A4942;">
+  <main class="app" style="padding:0;display:grid;place-items:center;color:#fff;overflow:hidden;">
+    <section id="splash" style="text-align:center;">
+      <div style="font-family:'DM Sans',sans-serif;font-size:40px;font-weight:700;animation:splashLogo 500ms ease-out 300ms both;">T&amp;P</div>
+      <p style="opacity:0.4;font-size:14px;animation:splashLogo 500ms ease-out 800ms both;">Pay anywhere in Africa. Instantly.</p>
+    </section>
+    <div style="position:absolute;left:0;bottom:0;height:1px;width:100%;background:rgba(255,255,255,0.18);">
+      <div style="height:100%;background:#C8F5E0;transform-origin:left;animation:splashLine 2.2s linear forwards;"></div>
+    </div>
+  </main>
+  <script>
+    setTimeout(function () { document.getElementById("splash").style.animation = "splashOut 420ms ease forwards"; }, 2200);
+    setTimeout(function () { window.location.href = "login.html"; }, 2600);
+  </script>
+</body>
+</html>

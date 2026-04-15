@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="assets/css/design-system.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+<body data-nav="home">
+  <main class="app page-enter stack-5">
+    <div class="top-row">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="avatar">TM</span>
+        <div class="body"><strong>Good morning, Tinashe</strong></div>
+      </div>
+      <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i></button>
+    </div>
+
+    <section class="quick-pay-card stack-3">
+      <div class="micro">WHERE ARE YOU SENDING?</div>
+      <button class="pill" data-country-open>🇿🇼 Zimbabwe <i data-lucide="chevron-down"></i></button>
+      <div class="currency-toggle">
+        <button class="active" data-currency="USD">USD</button>
+        <button data-currency="ZWL">ZWL</button>
+      </div>
+      <input class="amount-hero" data-amount value="250.00" inputmode="decimal">
+      <div class="caption" data-equivalent>≈ ZWL 3,200</div>
+      <button class="btn btn-primary" style="height:52px;" data-pay-now>Pay Now →</button>
+    </section>
+
+    <section>
+      <div class="section-title"><span class="micro">RECENT</span></div>
+      <div class="send-again-row" data-recent></div>
+    </section>
+
+    <div class="info-strip" data-info-strip>
+      <span>Sending to Kenya? Mobile wallets now instant.</span>
+      <button class="dismiss-btn" data-dismiss-strip aria-label="Dismiss">×</button>
+    </div>
+  </main>
+
+  <div class="sheet-backdrop"></div>
+  <section class="bottom-sheet">
+    <div class="sheet-handle"></div>
+    <h3 class="h2" data-sheet-title>Country Selection</h3>
+    <div data-sheet-body style="overflow:auto;"></div>
+    <button class="btn btn-primary" data-sheet-continue>Continue</button>
+  </section>
+
+  <nav class="bottom-nav" data-bottom-nav></nav>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/shared.js"></script>
+  <script src="assets/js/flow.js"></script>
+  <script>lucide.createIcons();</script>
+</body>
+</html>
