@@ -190,6 +190,12 @@
 .bottom-sheet.dragging {
   transition: none;
 }
+
+.sheet-header {
+  touch-action: none;
+  user-select: none;
+}
+
 .sheet-handle {
   width: 32px;
   height: 4px;

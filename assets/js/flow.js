@@ -69,6 +69,7 @@
     const sheetTitle = document.querySelector("[data-sheet-title]");
     const sheetContinue = document.querySelector("[data-sheet-continue]");
     const sheetHandle = document.querySelector(".sheet-handle");
+    const sheetDragRegion = document.querySelector("[data-sheet-drag]");
     let step = 1;
     let selectedCountry = flow.country;
     let selectedCurrency = flow.currency;
@@ -197,21 +198,21 @@
 
     if (countryBtn) countryBtn.addEventListener("click", openSheet);
     if (backdrop) backdrop.addEventListener("click", closeSheet);
-    if (sheetHandle && sheet) {
+    if (sheetDragRegion && sheet) {
       let dragging = false;
       let startY = 0;
       let startHeight = 0;
       let startTime = 0;
-      sheetHandle.addEventListener("pointerdown", function (e) {
+      sheetDragRegion.addEventListener("pointerdown", function (e) {
         if (!sheet.classList.contains("open")) return;
         dragging = true;
         startY = e.clientY;
         startHeight = currentHeightVh;
         startTime = performance.now();
         sheet.classList.add("dragging");
-        sheetHandle.setPointerCapture(e.pointerId);
+        sheetDragRegion.setPointerCapture(e.pointerId);
       });
-      sheetHandle.addEventListener("pointermove", function (e) {
+      sheetDragRegion.addEventListener("pointermove", function (e) {
         if (!dragging) return;
         const dy = startY - e.clientY;
         const vhDelta = (dy / window.innerHeight) * 100;
@@ -232,8 +233,8 @@
         currentHeightVh = Math.max(minVh, Math.min(maxVh, snapTarget));
         sheet.style.height = `${currentHeightVh}vh`;
       }
-      sheetHandle.addEventListener("pointerup", endDrag);
-      sheetHandle.addEventListener("pointercancel", endDrag);
+      sheetDragRegion.addEventListener("pointerup", endDrag);
+      sheetDragRegion.addEventListener("pointercancel", endDrag);
     }
     if (sheetBody) {
       sheetBody.addEventListener("click", function (e) {
