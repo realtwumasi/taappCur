@@ -68,11 +68,15 @@
     const sheetBody = document.querySelector("[data-sheet-body]");
     const sheetTitle = document.querySelector("[data-sheet-title]");
     const sheetContinue = document.querySelector("[data-sheet-continue]");
+    const sheetHandle = document.querySelector(".sheet-handle");
     let step = 1;
     let selectedCountry = flow.country;
     let selectedCurrency = flow.currency;
     let selectedMethod = "Bank Transfer";
     let recipientVerified = false;
+    let currentHeightVh = 45;
+    const minVh = 36;
+    const maxVh = 90;
 
     if (amount) amount.value = flow.amount;
     if (eq) eq.textContent = selectedCurrency === "USD" ? "≈ ZWL 3,200" : "≈ USD 250";
@@ -144,7 +148,8 @@
       step = s;
       recipientVerified = false;
       if (s === 1) {
-        sheet.style.height = "45vh";
+        currentHeightVh = 45;
+        sheet.style.height = `${currentHeightVh}vh`;
         sheetTitle.textContent = "Country Selection";
         sheetContinue.textContent = "Continue";
         sheetBody.innerHTML = window.TAP_PAY_DATA.countries.map((c) => `
@@ -153,7 +158,8 @@
             <div class="caption">${c.currencies.join(" / ")}</div>
           </div>`).join("");
       } else if (s === 2) {
-        sheet.style.height = "50vh";
+        currentHeightVh = 50;
+        sheet.style.height = `${currentHeightVh}vh`;
         sheetTitle.textContent = "Amount";
         sheetContinue.textContent = "Continue";
         sheetBody.innerHTML = `
@@ -166,7 +172,8 @@
           </div>
         `;
       } else {
-        sheet.style.height = "90vh";
+        currentHeightVh = 90;
+        sheet.style.height = `${currentHeightVh}vh`;
         sheetTitle.textContent = "Payment Destination";
         sheetContinue.textContent = "Confirm & Continue";
         sheetBody.innerHTML = `
@@ -190,6 +197,44 @@
 
     if (countryBtn) countryBtn.addEventListener("click", openSheet);
     if (backdrop) backdrop.addEventListener("click", closeSheet);
+    if (sheetHandle && sheet) {
+      let dragging = false;
+      let startY = 0;
+      let startHeight = 0;
+      let startTime = 0;
+      sheetHandle.addEventListener("pointerdown", function (e) {
+        if (!sheet.classList.contains("open")) return;
+        dragging = true;
+        startY = e.clientY;
+        startHeight = currentHeightVh;
+        startTime = performance.now();
+        sheet.classList.add("dragging");
+        sheetHandle.setPointerCapture(e.pointerId);
+      });
+      sheetHandle.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        const dy = startY - e.clientY;
+        const vhDelta = (dy / window.innerHeight) * 100;
+        currentHeightVh = Math.max(minVh, Math.min(maxVh, startHeight + vhDelta));
+        sheet.style.height = `${currentHeightVh}vh`;
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        dragging = false;
+        sheet.classList.remove("dragging");
+        const elapsed = Math.max(1, performance.now() - startTime);
+        const velocity = (e.clientY - startY) / elapsed;
+        if (currentHeightVh <= minVh + 2 || velocity > 1.15) {
+          closeSheet();
+          return;
+        }
+        const snapTarget = step === 1 ? 45 : step === 2 ? 50 : 90;
+        currentHeightVh = Math.max(minVh, Math.min(maxVh, snapTarget));
+        sheet.style.height = `${currentHeightVh}vh`;
+      }
+      sheetHandle.addEventListener("pointerup", endDrag);
+      sheetHandle.addEventListener("pointercancel", endDrag);
+    }
     if (sheetBody) {
       sheetBody.addEventListener("click", function (e) {
         const row = e.target.closest("[data-country]");

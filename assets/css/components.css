@@ -181,9 +181,15 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   max-height: 90vh;
+  min-height: 36vh;
+  touch-action: none;
+  will-change: height, transform;
 }
 
 .bottom-sheet.open { transform: translateX(-50%) translateY(0); }
+.bottom-sheet.dragging {
+  transition: none;
+}
 .sheet-handle {
   width: 32px;
   height: 4px;
@@ -191,6 +197,8 @@
   background: var(--color-border);
   justify-self: center;
   margin-bottom: 12px;
+  cursor: ns-resize;
+  touch-action: none;
 }
 
 .country-row {
